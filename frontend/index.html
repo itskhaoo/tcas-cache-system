@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCAS Cache System - นักเรียนหาคณะ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">TCAS</div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link active">หน้าหลัก</a>
+                    <a href="#add-student" class="nav-link">เพิ่มข้อมูล</a>
+                    <a href="#search" class="nav-link">ค้นหา</a>
+                    <a href="#ranking" class="nav-link">อันดับ</a>
+                    <a href="#status" class="nav-link">สถานะ</a>
+                </div>
+                <div class="nav-right">
+                    <button class="theme-toggle" id="themeToggle">
+                        <span class="moon-icon">🌙</span>
+                    </button>
+                    <select class="language-select" id="langSelect">
+                        <option value="th">ไทย</option>
+                        <option value="en">English</option>
+                    </select>
+                    <button class="hire-btn">Contact</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="text-cyan">TCAS</span>
+                        <span class="block"><span class="text-outline">CACHE</span></span>
+                        <span class="block"><span class="text-cyan">SYSTEM</span></span>
+                    </h1>
+                    <p class="hero-subtitle">ระบบแคชจัดการข้อมูลนักเรียน TCAS</p>
+                    <p class="hero-description">
+                        ระบบทันสมัยสำหรับการจัดการข้อมูลการสมัครเข้ามหาวิทยาลัย TCAS <br>
+                        ยืนยันสิด สละสิด ค้นหาผลสอบ และดูอันดับคะแนนทั้งหมด
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-cyan" onclick="scrollTo('add-student')">💚 เพิ่มข้อมูล</button>
+                        <button class="btn btn-outline">📊 ประมาณการ</button>
+                        <button class="btn btn-purple" onclick="scrollTo('ranking')">🎯 ดูอันดับ</button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="card-header">
+                        <div class="dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="card-status">🟢 ระบบพร้อม</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-avatar">
+                            <div class="avatar-circle"></div>
+                        </div>
+                        <h3>นักเรียน TCAS</h3>
+                        <p>Full Stack Cache System</p>
+                        <div class="tech-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Flask</span>
+                            <span class="tag">SQLite</span>
+                            <span class="tag">React</span>
+                        </div>
+                        <div class="card-info">
+                            <div class="info-item">
+                                <span class="icon">📍</span>
+                                <span>Thailand</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="icon">⚡</span>
+                                <span>ทำงานได้ < 2 วินาที</span>
+                            </div>
+                        </div>
+                        <div class="card-rating">
+                            <span class="stars">⭐ 5.0/5.0 (100 reviews)</span>
+                        </div>
+                        <button class="btn btn-cyan-full">📥 ดาวน์โหลด / ใช้งาน</button>
+                    </div>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">นักเรียน</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">ฟีเจอร์</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">ประสิทธิภาพ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Student Section -->
+    <section id="add-student" class="section">
+        <div class="container">
+            <h2 class="section-title">เพิ่มข้อมูลนักเรียน</h2>
+            <div class="form-container">
+                <form id="addStudentForm" class="form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>ชื่อ-สกุล</label>
+                            <input type="text" id="name" required placeholder="นายสมชาย ใจดี">
+                        </div>
+                        <div class="form-group">
+                            <label>อีเมล</label>
+                            <input type="email" id="email" required placeholder="student@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>เบอร์โทรศัพท์</label>
+                            <input type="tel" id="phone" required placeholder="0812345678">
+                        </div>
+                        <div class="form-group">
+                            <label>รหัสประจำตัวนักเรียน</label>
+                            <input type="text" id="student_id" required placeholder="6531234567">
+                        </div>
+                        <div class="form-group">
+                            <label>คะแนนภาษาไทย</label>
+                            <input type="number" id="thai_score" step="0.1" min="0" max="100" placeholder="85.5">
+                        </div>
+                        <div class="form-group">
+                            <label>คะแนนคณิตศาสตร์</label>
+                            <input type="number" id="math_score" step="0.1" min="0" max="100" placeholder="90.0">
+                        </div>
+                        <div class="form-group">
+                            <label>คะแนนภาษาอังกฤษ</label>
+                            <input type="number" id="english_score" step="0.1" min="0" max="100" placeholder="88.5">
+                        </div>
+                        <div class="form-group">
+                            <label>คะแนนวิทยาศาสตร์</label>
+                            <input type="number" id="science_score" step="0.1" min="0" max="100" placeholder="92.0">
+                        </div>
+                        <div class="form-group">
+                            <label>คะแนนสังคม</label>
+                            <input type="number" id="social_score" step="0.1" min="0" max="100" placeholder="86.0">
+                        </div>
+                        <div class="form-group">
+                            <label>GPA</label>
+                            <input type="number" id="gpa" step="0.01" min="0" max="4" placeholder="3.87">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-cyan-full">✅ เพิ่มข้อมูลนักเรียน</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section id="search" class="section">
+        <div class="container">
+            <h2 class="section-title">ค้นหาผลสอบ</h2>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ค้นหาด้วยชื่อ อีเมล หรือรหัสนักเรียน...">
+                    <button class="btn btn-cyan" onclick="searchStudents()">🔍 ค้นหา</button>
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ranking Section -->
+    <section id="ranking" class="section">
+        <div class="container">
+            <h2 class="section-title">อันดับคะแนน</h2>
+            <div class="ranking-container">
+                <button class="btn btn-cyan" onclick="loadRanking()">📊 โหลดอันดับ</button>
+                <table id="rankingTable" class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>อันดับ</th>
+                            <th>ชื่อ</th>
+                            <th>รหัสนักเรียน</th>
+                            <th>คะแนนรวม</th>
+                            <th>สถานะ</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Status Section -->
+    <section id="status" class="section">
+        <div class="container">
+            <h2 class="section-title">สถานะการสมัคร</h2>
+            <div class="status-container">
+                <div class="status-search">
+                    <input type="number" id="statusStudentId" placeholder="กรอกรหัสนักเรียน...">
+                    <button class="btn btn-cyan" onclick="checkStatus()">🔎 ตรวจสอบ</button>
+                </div>
+                <div id="statusResult" class="status-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="section action-section">
+        <div class="container">
+            <h2 class="section-title">จัดการการสมัคร</h2>
+            <div class="action-grid">
+                <div class="action-card">
+                    <h3>✅ ยืนยันสิด</h3>
+                    <p>ยืนยันการเลือกคณะที่ต้องการ</p>
+                    <input type="number" id="confirmStudentId" placeholder="รหัสนักเรียน">
+                    <input type="text" id="confirmChoice" placeholder="ชื่อคณะ">
+                    <button class="btn btn-cyan" onclick="confirmChoice()">ยืนยัน</button>
+                </div>
+                <div class="action-card">
+                    <h3>❌ สละสิด</h3>
+                    <p>ถอนการเลือกคณะ</p>
+                    <input type="number" id="withdrawStudentId" placeholder="รหัสนักเรียน">
+                    <button class="btn btn-purple" onclick="withdrawChoice()">สละสิด</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 TCAS Cache System. สร้างด้วย Python & Flask | ดีไซน์ที่ทันสมัย</p>
+            <div class="footer-links">
+                <a href="#">GitHub</a>
+                <a href="#">Documentation</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
