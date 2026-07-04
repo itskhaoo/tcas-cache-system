@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock - Multi Time Zones | นาฬิกาดิจิทัล</title>
+    <link rel="stylesheet" href="css/clock.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">⏰ Digital Clock</div>
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">TCAS System</a>
+                    <a href="clock.html" class="nav-link active">Digital Clock</a>
+                </div>
+                <div class="nav-right">
+                    <button class="theme-toggle" id="themeToggle">🌙</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="text-cyan">Digital Clock</span>
+                    <span class="block">Multi Time Zones</span>
+                </h1>
+                <p class="hero-subtitle">ดูเวลาในหลายเขตเวลาทั่วโลก | View time across multiple zones</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Clock -->
+    <section class="section main-clock-section">
+        <div class="container">
+            <h2 class="section-title">เวลาหลัก | Main Clock</h2>
+            <div class="main-clock-container">
+                <div class="main-clock">
+                    <div class="clock-display">
+                        <div class="time" id="mainTime">00:00:00</div>
+                        <div class="date" id="mainDate">Loading...</div>
+                        <div class="timezone" id="mainTimezone">Bangkok (UTC+7)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Time Zones -->
+    <section class="section timezones-section">
+        <div class="container">
+            <h2 class="section-title">เขตเวลาทั่วโลก | Time Zones</h2>
+            <div class="timezone-selector">
+                <select id="timezoneSelect" class="select-timezone">
+                    <option value="add">+ เพิ่มเขตเวลา</option>
+                </select>
+            </div>
+            <div id="clocksGrid" class="clocks-grid"></div>
+        </div>
+    </section>
+
+    <!-- Preset Zones -->
+    <section class="section presets-section">
+        <div class="container">
+            <h2 class="section-title">เขตเวลายอดนิยม | Popular Zones</h2>
+            <div class="preset-buttons">
+                <button class="preset-btn" onclick="addTimezone('Asia/Bangkok', 'Bangkok 🇹🇭')">Bangkok</button>
+                <button class="preset-btn" onclick="addTimezone('Asia/Tokyo', 'Tokyo 🇯🇵')">Tokyo</button>
+                <button class="preset-btn" onclick="addTimezone('America/New_York', 'New York 🇺🇸')">New York</button>
+                <button class="preset-btn" onclick="addTimezone('Europe/London', 'London 🇬🇧')">London</button>
+                <button class="preset-btn" onclick="addTimezone('Europe/Paris', 'Paris 🇫🇷')">Paris</button>
+                <button class="preset-btn" onclick="addTimezone('Asia/Dubai', 'Dubai 🇦🇪')">Dubai</button>
+                <button class="preset-btn" onclick="addTimezone('Australia/Sydney', 'Sydney 🇦🇺')">Sydney</button>
+                <button class="preset-btn" onclick="addTimezone('Asia/Singapore', 'Singapore 🇸🇬')">Singapore</button>
+                <button class="preset-btn" onclick="addTimezone('Asia/Hong_Kong', 'Hong Kong 🇭🇰')">Hong Kong</button>
+                <button class="preset-btn" onclick="addTimezone('America/Los_Angeles', 'Los Angeles 🇺🇸')">Los Angeles</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="section controls-section">
+        <div class="container">
+            <h2 class="section-title">การควบคุม | Controls</h2>
+            <div class="controls-grid">
+                <div class="control-card">
+                    <h3>🗑️ ล้างทั้งหมด</h3>
+                    <p>ลบเขตเวลาทั้งหมดที่เพิ่มเติม</p>
+                    <button class="btn btn-purple" onclick="clearAllClocks()">Clear All</button>
+                </div>
+                <div class="control-card">
+                    <h3>💾 บันทึก</h3>
+                    <p>บันทึกเขตเวลาที่เลือก</p>
+                    <button class="btn btn-cyan" onclick="savePreferences()">Save</button>
+                </div>
+                <div class="control-card">
+                    <h3>🔄 โหลด</h3>
+                    <p>โหลดการตั้งค่าที่บันทึกไว้</p>
+                    <button class="btn btn-outline" onclick="loadPreferences()">Load</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Digital Clock. สร้างด้วย HTML, CSS & JavaScript</p>
+            <div class="footer-links">
+                <a href="https://github.com/itskhaoo/tcas-cache-system">GitHub</a>
+                <a href="#">Documentation</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/clock.js"></script>
+</body>
+</html>
