@@ -1,0 +1,13 @@
+{
+  "name": "tcas-cache-system",
+  "version": "1.0.0",
+  "description": "TCAS Cache System for Student Admission Management",
+  "main": "backend/app.py",
+  "scripts": {
+    "start": "cd backend && python app.py",
+    "dev": "cd backend && python app.py"
+  },
+  "keywords": ["tcas", "cache", "student", "admission"],
+  "author": "itskhaoo",
+  "license": "MIT"
+}
